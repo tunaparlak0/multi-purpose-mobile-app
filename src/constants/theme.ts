@@ -9,20 +9,31 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#1C1A17',
+    background: '#FAF7F0',
+    backgroundElement: '#EFE9DC',
+    backgroundSelected: '#E4DCCB',
+    textSecondary: '#6B6457',
+    band: '#C8332B',
+    onBand: '#FAF7F0',
+    rule: '#1C1A17',
+    slot: '#CFC6B5',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#FAF7F0',
+    background: '#1C1A17',
+    backgroundElement: '#2A2724',
+    backgroundSelected: '#36322D',
+    textSecondary: '#B5AD9E',
+    band: '#A92A23',
+    onBand: '#FAF7F0',
+    rule: '#FAF7F0',
+    slot: '#4A453D',
   },
 } as const;
+
+/** Display face for matchbox-label titles; loaded in the root layout. */
+export const DisplayFont = 'Anton_400Regular';
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
@@ -61,5 +72,4 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
