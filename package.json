@@ -1,6 +1,7 @@
 {
   "name": "mobil-uygulama",
   "version": "1.0.0",
+  "license": "UNLICENSED",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/anton": "^0.4.2",

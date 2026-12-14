@@ -76,3 +76,9 @@ src/
 ## Author
 
 Tuna Parlak
+
+## License
+
+Copyright (c) 2026 Tuna Parlak. All rights reserved.
+
+The source code is public for viewing only. You may not use, copy, modify or distribute it without written permission. See [LICENSE](LICENSE) for details, including the notice for starter code from Expo.
