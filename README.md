@@ -1,56 +1,78 @@
-# Welcome to your Expo app 👋
+# Cepte: multi-purpose mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Cepte ("in your pocket" in Turkish) brings everyday tools into one app: a calendar, games, notes and the weather, with more sections on the way. It is built with [Expo](https://expo.dev) and React Native and targets iPhone first. Android comes second.
 
-## Get started
+> **Status:** early development. The home screen, navigation and app frame are done. Every section opens a "Coming soon" screen for now.
+>
+> "Cepte" is a working title and may change.
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+- **Home screen:** each section is drawn as a vintage matchbox label in its own ink color.
+- **Shared header and footer:** every screen has back and home buttons and a footer.
+- **Sections:** Calendar (Takvim), Games (Oyunlar), Notes (Notlar) and Weather (Hava durumu). Each one is a placeholder for now.
+- **Light and dark mode:** follows the system setting.
+- The app's interface is in **Turkish**.
 
-2. Start the app
+## Tech stack
 
-   ```bash
-   npx expo start
-   ```
+- [Expo SDK 58](https://docs.expo.dev/), React Native and TypeScript
+- [Expo Router](https://docs.expo.dev/router/introduction/) for file-based navigation
+- [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/) for the entrance animation
+- [expo-symbols](https://docs.expo.dev/versions/latest/sdk/symbols/) for icons: SF Symbols on iOS, Material Symbols on Android and web
+- [Anton](https://fonts.google.com/specimen/Anton) as the display font for the labels
 
-In the output, you'll find options to open the app in a
+## Getting started
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+You need [Node.js](https://nodejs.org/) installed. To run the app on a phone, also install [Expo Go](https://expo.dev/go).
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then do one of the following:
 
-### Other setup steps
+- **iPhone or Android phone:** scan the QR code with the camera (iOS) or with the Expo Go app (Android). Your phone and computer must be on the same Wi-Fi network; if they can't connect, try `npx expo start --tunnel`.
+- **Web:** press `w` in the terminal.
+- **Android emulator:** press `a` (requires Android Studio).
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+You don't need a Mac for iOS development. Expo Go runs the app on an iPhone, and [EAS Build](https://docs.expo.dev/build/introduction/) can build it for the App Store in the cloud.
 
-## Learn more
+## Project structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/
+  app/                  Screens (Expo Router: every file is a route)
+    _layout.tsx         Root stack, fonts and theme
+    index.tsx           Home screen
+    [bolum].tsx         "Coming soon" screen for sections not built yet
+  components/
+    app-header.tsx      Red header band with back and home buttons
+    app-footer.tsx      Footer
+    screen.tsx          Frame shared by every screen (header, scroll area, footer)
+    matchbox-label.tsx  Section button drawn as a matchbox label
+    stamp.tsx           "YAKINDA" (coming soon) stamp
+  constants/
+    app.ts              App name and author
+    features.ts         List of sections shown on the home screen
+    theme.ts            Colors, spacing and fonts
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Adding a section
 
-## Join the community
+1. Add an entry to `src/constants/features.ts` (id, title, description, size and colors). It shows up on the home screen right away and opens the "Coming soon" screen.
+2. When you start building it, create `src/app/<id>.tsx` (for example, `src/app/takvim.tsx`). That file takes priority over the "Coming soon" screen.
 
-Join our community of developers creating universal apps.
+## Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Command | What it does |
+|---|---|
+| `npx expo start` | Start the development server |
+| `npx expo lint` | Lint the code |
+| `npx tsc --noEmit` | Type-check the code |
+| `npx expo-doctor` | Check dependencies and configuration |
+
+## Author
+
+Tuna Parlak
